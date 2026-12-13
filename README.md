@@ -47,16 +47,7 @@ The framework separates **telemetry capture** from **database persistence** usin
 *(Optional: Once you upload your diagram image to a `diagrams/` folder, uncomment the line below)*
 <!-- ![OIC Monitoring Dashboard Architecture](diagrams/oic-logging-architecture.png) -->
 
-### Four-Tier Fault Handling & Telemetry Durability
-
-To prevent telemetry loss during transient connectivity issues or database maintenance windows, the framework enforces a four-tier recovery pipeline:
-
-1. **Tier 1 – Lookup-Driven Retry Loop:** All ATP Adapter `INSERT` operations execute inside a retry loop whose maximum retry count is externalized in `CommonLoggingLookup`, allowing runtime tuning without redeploying code.
-2. **Tier 2 – Payload Classification & Multi-Topic Fan-Out:** If retries are exhausted, the **Common Log Publisher on Error Service** inspects the payload and routes applicable segments to specialized recovery topics (`MilestoneData QueueingEvent`, `ErrorData QueueingEvent`, and `FileDetailsData QueueingEvent`).
-3. **Tier 3 – Isolated Fault Subscribers:** Dedicated subscriber integrations (`MILEST_LOG_SUBSCR_ON_FAULT`, `ERROR_DETAIL_SUBSCR_ON_FAULT`, `FILE_DETAIL_SUBSCR_ON_FAULT`) independently retry persistence per target table.
-4. **Tier 4 – OIC File Server Fallback & Alerting:** If secondary retries also fail, the subscriber serializes the telemetry payload as JSON onto the **OIC Embedded File Server** and sends an automated email notification to operations for later replay.
-
-> **Extensibility Note:** Because the ingestion and recovery layers rely on an event-driven publish/subscribe model, the messaging backbone can also be extended to external streaming brokers such as **OCI Streaming** or **Apache Kafka** depending on enterprise licensing and throughput needs.
+**Extensibility Note:** Because the ingestion and recovery layers rely on an event-driven publish/subscribe model, the messaging backbone can also be extended to external streaming brokers such as **OCI Streaming** or **Apache Kafka** depending on enterprise licensing and throughput needs.
 
 ---
 
