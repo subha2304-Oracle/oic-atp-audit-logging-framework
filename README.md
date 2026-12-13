@@ -12,7 +12,7 @@
 Oracle Integration 3 (OIC) provides built-in operational observability for real-time troubleshooting, with standard activity stream retention policies typically spanning 3 to 32 days. For enterprises running high-volume, multi-step business orchestrations, operations and compliance teams often require:
 
 1. **Long-Term Retention:** Persisting execution metadata, runtime parameters, and interim payloads beyond OIC's native retention window.
-2. **End-to-End Parent–Child Lineage:** Linking parent orchestrations and spawned child integrations into a single queryable hierarchy via `PARENT_INTEGRATION_FLOWID` and `INTEGRATION_FLOW_ID`.
+2. **End-to-End Parent–Child Lineage:** Linking parent orchestrations and spawned child integrations into a single queryable hierarchy.
 3. **Self-Service Operational Reporting:** Exposing normalized relational tables and views in Oracle Autonomous Transaction Processing (ATP) to power Oracle APEX, BI Publisher, or Oracle Analytics dashboards without hitting OIC Monitoring API rate limits.
 
 This repository provides a decoupled, reusable **Audit & Error Logging Framework** built on OIC 3 and Oracle ATP.
